@@ -1,0 +1,274 @@
+I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with real fabric, still struggling. May update anytime.
+
+#Controller Node
+##1. Install Ubuntu-14.04.4-server & Configure IP address
+This is beyond the scope of this file, please refer other materials to install properly.
+The IP address in my case is:
+
+    ip: 10.155.136.40
+    networkmask: 255.255.255.0
+    gateway: 10.155.136.1
+
+##2. Install Dependencies
+    $ sudo apt-get update
+    $ sudo apt-get install -y vim virtualbox openssh-server 
+If you need ssh from remote host, it's better to login without password.Please refer [LINK](http://www.linuxproblem.org/art_9.html)
+
+##3. Install Network-ONOS
+    $ git clone https://github.com/openstack/networking-onos.git
+    $ cd networking-onos
+    $ sudo python setup.py install
+Edit conf_onos.ini in networking-onos/etc/conf_onos.ini
+
+    # Configuration options for ONOS ML2 Mechanism driver
+    [onos]
+    # (StrOpt) ONOS ReST interface URL. This is a mandatory field.
+    url_path = http://onos.instance.ip.addr:8181/onos/cordvtn
+    # (StrOpt) Username for authentication. This is a mandatory field.
+    username = karaf
+    # (StrOpt) Password for authentication. This is a mandatory field.
+    password = karaf
+
+##4. Install Openstack with DevStack
+    $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/mitake
+    $ cp devstack/samples/local.conf devstack/
+Edit the local.conf
+
+    [[local|localrc]]
+    HOST_IP=10.155.136.40                 <<<<<<<<<<CHANGE THESE IP ADDRESSES TO YOURS
+    SERVICE_HOST=10.155.136.40
+    RABBIT_HOST=10.155.136.40
+    DATABASE_HOST=10.155.136.40
+    Q_HOST=10.155.136.40
+     
+    ADMIN_PASSWORD=nova
+    DATABASE_PASSWORD=$ADMIN_PASSWORD
+    RABBIT_PASSWORD=$ADMIN_PASSWORD
+    SERVICE_PASSWORD=$ADMIN_PASSWORD
+    SERVICE_TOKEN=$ADMIN_PASSWORD
+ 
+    DATABASE_TYPE=mysql
+ 
+    # Log
+    SCREEN_LOGDIR=/opt/stack/logs/screen
+ 
+    # Images
+    IMAGE_URLS="http://cloud-images.ubuntu.com/releases/14.04/release/ubuntu-14.04-server-cloudimg-amd64.tar.gz,http://www.planet-lab.org/cord/trusty-server-multi-nic.img"
+    FORCE_CONFIG_DRIVE=True
+ 
+    # Networks
+    Q_ML2_TENANT_NETWORK_TYPE=vxlan
+    Q_ML2_PLUGIN_MECHANISM_DRIVERS=onos_ml2
+    Q_PLUGIN_EXTRA_CONF_PATH=/home/server10/networking-onos/etc    <<<<<<<<<<<<<<CHANGE THIS LINE
+    Q_PLUGIN_EXTRA_CONF_FILES=(conf_onos.ini)
+    NEUTRON_CREATE_INITIAL_NETWORKS=False
+ 
+    # Services
+    enable_service q-svc
+    disable_service n-net
+    disable_service n-cpu
+    disable_service tempest
+    disable_service c-sch
+    disable_service c-api
+    disable_service c-vol
+ 
+    # Branches
+    GLANCE_BRANCH=stable/mitaka
+    HORIZON_BRANCH=stable/mitaka
+    KEYSTONE_BRANCH=stable/mitaka
+    NEUTRON_BRANCH=stable/mitaka
+    NOVA_BRANCH=stable/mitaka
+Install OpenStack
+
+    $ cd devstack
+    $ ./stack.sh
+
+# Compute Node
+##1. Install Ubuntu-14.04.4-server & Configure IP addresses
+This is beyond the scope of this file, please refer other materials to install properly.
+The IP addresses in my case are:
+
+    ip: 10.155.136.39
+    networkmask: 255.255.255.0
+    gateway: 10.155.136.1
+and
+    ip: 10.155.136.38
+    networkmask: 255.255.255.0
+    gateway: 10.155.136.1
+
+##2. Install OpenStack with DevStack
+This is the same as installation on controller node, but with different local.conf file
+
+    [[local|localrc]]
+    HOST_IP=10.155.136.38  <-- local IP
+    SERVICE_HOST=10.155.136.40  <-- controller IP, must be reachable from your test browser for console access from Horizon
+    RABBIT_HOST=10.155.136.40
+    DATABASE_HOST=10.155.136.40
+ 
+    ADMIN_PASSWORD=nova
+    DATABASE_PASSWORD=$ADMIN_PASSWORD
+    RABBIT_PASSWORD=$ADMIN_PASSWORD
+    SERVICE_PASSWORD=$ADMIN_PASSWORD
+    SERVICE_TOKEN=$ADMIN_PASSWORD
+ 
+    DATABASE_TYPE=mysql
+ 
+    NOVA_VNC_ENABLED=True
+    VNCSERVER_PROXYCLIENT_ADDRESS=$HOST_IP
+    VNCSERVER_LISTEN=$HOST_IP
+ 
+    LIBVIRT_TYPE=kvm
+    # Log
+    SCREEN_LOGDIR=/opt/stack/logs/screen
+ 
+    # Services
+    ENABLED_SERVICES=n-cpu,neutron
+ 
+    # Branches
+    NOVA_BRANCH=stable/mitaka
+    KEYSTONE_BRANCH=stable/mitaka
+    NEUTRON_BRANCH=stable/mitaka
+
+##3. Install and Configure OVS
+The official document suggests to install 2.3.0 or later. However, it seems that 2.3.* only support lower Linux kernel, so I installed 2.4.0.
+
+    $ sudo apt-get install build-essential fakeroot
+    $ wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz
+    $ tar zxvf openvswitch-2.4.0.tar.gz 
+    $ sudo apt-get install debhelper autoconf automake libssl-dev bzip2 openssl graphviz python-all procps python-qt4 python-zopeinterface python-twisted-conch libtool
+The above dependencies installation depend on the OVS version you are installing. You should check the build dependencies listed under "Build-Depends:" near the top of debian/control.
+
+    $ fakeroot debian/rules binary
+    $ sudo dpkg -i openvswitch-datapath-dkms_2.4.0-1_all.deb 
+    $ sudo dpkg -i openvswitch-common_2.4.0-1_amd64.deb
+    $ sudo dpkg -i openvswitch-switch_2.4.0-1_amd64.deb 
+Add the following line to /usr/share/openvswitch/scripts/ovs-ctl, right after "set ovsdb-server "$DB_FILE" line. You need to restart the openvswitch-switch service (sudo service openvswitch-switch restart).
+
+    set "$@" --remote=ptcp:6640
+Check to see port "6640" is in listening state.
+
+    $ netstat -ntl
+    Active Internet connections (only servers)
+    Proto Recv-Q Send-Q Local Address           Foreign Address         State
+    tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN
+    tcp        0      0 0.0.0.0:6640            0.0.0.0:*               LISTEN
+    tcp6       0      0 :::22
+Check version
+
+    $ sudo ovs-vsctl show
+    cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
+        ovs_version: "2.4.0"
+Make sure that ONOS user can SSH from ONOS instance to compute nodes with key.
+
+#ONOS SETTINGS
+Edit network-cfg.json under Applications/network/, if it does not exist, create one. You may also need to be familiar with segmentrouting cfg file before start.
+
+    network-cfg.json
+    {
+        "apps" : {
+            "org.onosproject.cordvtn" : {
+                "cordvtn" : {
+                    "privateGatewayMac" : "00:00:00:00:00:01",    <<Don't what it is, leave alone.
+                    "publicGateways" : [
+                        {
+                            "gatewayIp" : "10.141.192.158",       <<Don't what it is, leave alone.
+                            "gatewayMac" : "a4:23:05:34:56:78"    <<Don't what it is, leave alone.
+                        }
+                    ],
+                    "localManagementIp" : "172.27.0.1/24",        <<Don't what it is, leave alone.
+                    "ovsdbPort" : "6640",
+                    "ssh" : {
+                        "sshPort" : "22",
+                        "sshUser" : "*****",                   << ONOS user?
+                        "sshKeyFile" : "~/.ssh/id_rsa"         << Change it to yours
+                    },
+                    "openstack" : {
+                        "endpoint" : "http://10.243.139.46:5000/v2.0/",   << OpenStack Controller IP
+                        "tenant" : "admin",
+                        "user" : "admin",
+                        "password" : "nova"
+                    },
+                    "xos" : {
+                        "endpoint" : "http://10.155.136.41:80",  << XOS IP, set later
+                        "user" : "padmin@vicci.org",           << Default xos user name
+                        "password" : "letmein"                 << Default xos password
+                    },
+                    "nodes" : [
+                        {
+                            "hostname" : "compute-01",
+                            "hostManagementIp" : "10.155.136.38/24", << Compute node1 IP
+                            "dataPlaneIp" : "10.134.34.222/16",      << Just leave it alone
+                            "dataPlaneIntf" : "veth1",               << Just leave it alone
+                            "bridgeId" : "of:0000000000000001"       << Just leave it alone
+                         },
+                         {
+                            "hostname" : "compute-02",
+                            "hostManagementIp" : "10.155.136.39/24", << Compute node2 IP
+                            "dataPlaneIp" : "10.134.34.223/16",      << Just leave it alone
+                            "dataPlaneIntf" : "veth1",               << Just leave it alone
+                            "bridgeId" : "of:0000000000000002"
+                         }
+                    ]
+                }
+            }
+        }
+}
+
+In your cell, activate the following apps.
+
+ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider,cordvtn
+
+#XOS Setting
+I installed XOS in a VirtualBox in the same server with Controller Node.
+##1. Install Ubuntu-14.04.4-server & Configure IP address
+The disk space is suggested to set larger than 32GB. I set the vm network interface as bridged networking and attached it to eth0 (which is the ip interface of controller node), and the ip address is set as following:
+
+    ip: 10.155.136.41
+    networkmask: 255.255.255.0
+    gateway: 10.155.136.1
+
+##2. Install Dependencies
+    $ sudo -i     << Better do all the flowing operations under root
+    $ apt-get update
+    $ apt-get install -y vim virtualbox openssh-server httpie python-setuptools git 
+    $ pip install --upgrade httpie
+    $ apt-get install -y python-keystoneclient python-novaclient python-glanceclient python-neutronclient
+    $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && \
+chmod +x /usr/local/bin/docker-machine
+    $ git clone https://gerrit.opencord.org/xos
+    $ cd xos/xos/configurations/cord-pod/
+Edit admin-openrc.sh as following:
+
+    export OS_TENANT_NAME=admin
+    export OS_USERNAME=admin
+    export OS_PASSWORD=nova
+    export OS_AUTH_URL=http://10.155.136.40:35357/v2.0  <<<OpenStack controller IP
+
+Copy the vtn-external.yaml to this folder：
+
+    $ cp ~/xos/xos/configurations/common/vtn-external.yaml ~/xos/xos/configuration/cord-pod/
+Edit vtn-external.yaml:
+
+    service_ONOS_VTN:
+      type: tosca.nodes.ONOSService
+      requirements:
+      properties:
+           kind: onos
+           view_url: /admin/onos/onosservice/$id$/
+           no_container: true
+           rest_hostname: 10.155.131.126 --> ONOS IP
+Copy the SSH keys to this folder
+
+    $ cp ~/.ssh/id_rsa ~/xos/xos/configurations/cord-pod/
+    $ cp ~/.ssh/id_rsa.pub ~/xos/xos/configurations/cord-pod/
+If id_rsa and id_rsa.pub don't exist, create them by the following command. Don't do anything in the middle just click "enter" .
+
+    $ ssh-keygen -t rsa
+Run make
+Make sure you are under ~/xos/xos/configurations/cord-pod/
+
+    $ make
+It takes serval minutes. After it's done, try to login xos GUI via browser (10.155.136.40 in my case with "padmin@vicci.org" and "letmein"). Check the user status, it should be green in the front. You can also see the compute nodes under sites>nodes.
+
+    
+
