@@ -264,8 +264,7 @@ Copy the SSH keys to this folder
 If id_rsa and id_rsa.pub don't exist, create them by the following command. Don't do anything in the middle just click "enter" .
 
     $ ssh-keygen -t rsa
-Run make
-Make sure you are under ~/xos/xos/configurations/cord-pod/
+Run make.Make sure you are under ~/xos/xos/configurations/cord-pod/
 
     $ make
 It takes serval minutes. After it's done, try to login xos GUI via browser (10.155.136.40 in my case with "padmin@vicci.org" and "letmein"). Check the user status, it should be green in the front. You can also see the compute nodes under sites>nodes.
