@@ -92,6 +92,7 @@ The IP addresses in my case are:
     networkmask: 255.255.255.0
     gateway: 10.155.136.1
 and
+
     ip: 10.155.136.38
     networkmask: 255.255.255.0
     gateway: 10.155.136.1
@@ -216,7 +217,7 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
 
 In your cell, activate the following apps.
 
-ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider,cordvtn
+    ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider,cordvtn
 
 #XOS Setting
 I installed XOS in a VirtualBox in the same server with Controller Node.
@@ -233,8 +234,7 @@ The disk space is suggested to set larger than 32GB. I set the vm network interf
     $ apt-get install -y vim virtualbox openssh-server httpie python-setuptools git 
     $ pip install --upgrade httpie
     $ apt-get install -y python-keystoneclient python-novaclient python-glanceclient python-neutronclient
-    $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && \
-chmod +x /usr/local/bin/docker-machine
+    $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && chmod +x /usr/local/bin/docker-machine
     $ git clone https://gerrit.opencord.org/xos
     $ cd xos/xos/configurations/cord-pod/
 Edit admin-openrc.sh as following:
