@@ -235,6 +235,8 @@ The disk space is suggested to set larger than 32GB. I set the vm network interf
     $ pip install --upgrade httpie
     $ apt-get install -y python-keystoneclient python-novaclient python-glanceclient python-neutronclient
     $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && chmod +x /usr/local/bin/docker-machine
+
+##3. Install XOS
     $ git clone https://gerrit.opencord.org/xos
     $ cd xos/xos/configurations/cord-pod/
 Edit admin-openrc.sh as following:
