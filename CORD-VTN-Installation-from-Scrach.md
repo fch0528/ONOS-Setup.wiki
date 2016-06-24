@@ -213,7 +213,7 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
                 }
             }
         }
-}
+    }
 
 In your cell, activate the following apps.
 
