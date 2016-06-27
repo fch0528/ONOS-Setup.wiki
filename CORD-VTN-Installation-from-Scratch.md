@@ -167,7 +167,7 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
     network-cfg.json
     {
         "apps" : {
-            "org.onosproject.cordvtn" : {
+            "org.opencord.vtn" : {
                 "cordvtn" : {
                     "privateGatewayMac" : "00:00:00:00:00:01",    <<Don't what it is, leave alone.
                     "publicGateways" : [
