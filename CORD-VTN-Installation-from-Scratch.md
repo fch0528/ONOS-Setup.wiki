@@ -3,7 +3,7 @@ I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with real f
 #Controller Node
 ##1. Install Ubuntu-14.04.4-server & Configure IP address
 This is beyond the scope of this file, please refer other materials to install properly.
-The IP address in my case is:
+The IP address (to be clear, this is control plane ip) in my case is:
 
     ip: 10.155.136.40
     networkmask: 255.255.255.0
@@ -159,6 +159,12 @@ Check version
     $ sudo ovs-vsctl show
     cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
         ovs_version: "2.4.0"
+Set controller ip for the ovs bridge:
+
+    $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126   <<<<< ONOS IP
+If br-int is not up,
+    $ sudo ip set link br-int up
+
 Make sure that ONOS user can SSH from ONOS instance to compute nodes with key.
 
 #ONOS SETTINGS
@@ -180,7 +186,7 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
                     "ovsdbPort" : "6640",
                     "ssh" : {
                         "sshPort" : "22",
-                        "sshUser" : "*****",                   << ONOS user
+                        "sshUser" : "*****",                   << Not sure, maybe ONOS user
                         "sshKeyFile" : "~/.ssh/id_rsa"         << Change it to yours
                     },
                     "openstack" : {
@@ -248,19 +254,19 @@ Edit admin-openrc.sh as following:
 
 Copy the SSH keys to this folder
 
-    $ cp ~/.ssh/id_rsa ~/xos/xos/configurations/cord-pod/
-    $ cp ~/.ssh/id_rsa.pub ~/xos/xos/configurations/cord-pod/
+    root@xos:~/xos/xos/configurations/cord-pod$ cp ~/.ssh/id_rsa ~/xos/xos/configurations/cord-pod/
+    root@xos:~/xos/xos/configurations/cord-pod$ cp ~/.ssh/id_rsa.pub ~/xos/xos/configurations/cord-pod/
 If id_rsa and id_rsa.pub don't exist, create them by the following command. Don't do anything in the middle just click "enter" .
 
-    $ ssh-keygen -t rsa
+    root@xos:~/xos/xos/configurations/cord-pod$ ssh-keygen -t rsa
 Run make. Make sure you are under ~/xos/xos/configurations/cord-pod/
 
-    $ make
+    root@xos:~/xos/xos/configurations/cord-pod$ make
 It takes serval minutes. After it's done, try to login xos GUI via browser (10.155.136.40 in my case with "padmin@vicci.org" and "letmein"). Check the user status, it should be green in the front. You can also see the compute nodes under sites>nodes.
 
 Generate vtn-external.yaml：
 
-    $ make vtn-external.yaml
+    root@xos:~/xos/xos/configurations/cord-pod$ make vtn-external.yaml
 Edit vtn-external.yaml:
 
     tosca_definitions_version: tosca_simple_yaml_1_0
@@ -291,7 +297,7 @@ Edit vtn-external.yaml:
               localManagementIp: 172.27.0.1/24            <<<<<<The same as network-cfg in the ONOS section
               ovsdbPort: 6640                             <<<<<<The same as network-cfg in the ONOS section
               sshUser: root                               <<<<<<NOT SURE, maybe its xos user 
-              sshKeyFile: /root/node_key                  <<<<<<generate this file by yourself, and copy id_rsa into this file
+              sshKeyFile: /root/node_key                  <<<<<<Note sure, is it related to the ssh user in ONOS cfg file? Generate this file by yourself, and copy id_rsa into this file
               sshPort: 22
               xosEndpoint: http://10.155.136.41           <<<<<<xos ip
               xosUser: padmin@vicci.org                   <<<<<<xos default user
@@ -401,5 +407,42 @@ Edit vtn-external.yaml:
               install_dependencies: https://github.com/fch0528/ONOS-Setup/blob/master/cord-config-1.0-SNAPSHOT.oar,https://github.com/fch0528/ONOS-Setup/blob/master/vtn-1.0-SNAPSHOT.oar          <<<<<<< Not sure if it's right
               dependencies: org.onosproject.drivers, org.onosproject.drivers.ovsdb, org.onosproject.openflow-base, org.onosproject.ovsdb-base, org.onosproject.dhcp
               autogenerate: vtn-network-cfg
-    
+Check the docker containers:
 
+    root@xos:~/xos/xos/configurations/cord-pod$ docker ps
+    CONTAINER ID        IMAGE                                    COMMAND                  CREATED           STATUS              PORTS                          NAMES
+    17e99b9b9ad7        b9812b5fb56a                             "/bin/sh -c '/usr/bin"   16 hours ago        Up 16 hours         8000/tcp                       kickass_williams
+    6de10e67fe0d        xosproject/xos-ui                        "python /opt/xos/mana"   4 days ago          Up 4 days           0.0.0.0:80->80/tcp, 8000/tcp   cordpod_xos_ui_1
+    5a8a060cd114        xosproject/xos-synchronizer-vtr          "bash -c 'sleep 120; "   4 days ago          Up 4 days           8000/tcp                       cordpod_xos_synchronizer_vtr_1
+    7223ca6df99c        xosproject/xos-synchronizer-vsg          "bash -c 'sleep 120; "   4 days ago          Up 4 days           8000/tcp                       cordpod_xos_synchronizer_vsg_1
+    de2db4afa53c        xosproject/xos-synchronizer-fabric       "bash -c 'sleep 120; "   4 days ago          Up 4 days           8000/tcp                       cordpod_xos_synchronizer_fabric_1
+    3d545d0d7c41        xosproject/xos-synchronizer-onos         "bash -c 'sleep 120; "   4 days ago          Up 4 days           8000/tcp                       cordpod_xos_synchronizer_onos_1
+    01bfa4ba4b5e        xosproject/xos-synchronizer-vtn          "bash -c 'sleep 120; "   4 days ago          Up 4 days           8000/tcp                       cordpod_xos_synchronizer_vtn_1
+    bc68d18bfbfc        xosproject/xos-synchronizer-onboarding   "bash -c 'cd /opt/xos"   4 days ago          Up 4 days           8000/tcp                       cordpodbs_xos_synchronizer_onboarding_1
+    2a9c395465a8        xosproject/xos-synchronizer-openstack    "bash -c 'sleep 120; "   4 days ago          Up 4 days           8000/tcp                       cordpodbs_xos_synchronizer_openstack_1
+    b3218b834afa        xosproject/xos                           "python /opt/xos/mana"   4 days ago          Up 4 days           0.0.0.0:81->81/tcp, 8000/tcp   cordpodbs_xos_bootstrap_ui_1
+    ca5bef3ccdd2        xosproject/xos-postgres                  "/usr/lib/postgresql/"   4 days ago          Up 4 days           5432/tcp                       cordpodbs_xos_db_1 
+
+Get into xos-synchronizer-onos:
+
+    $ docker exec -it  CONTAINER_ID bash  
+CONTAINER_ID, in this case is 3d545d0d7c41.
+
+Add the following two lines in the etc/hosts:
+
+    10.155.136.38 server8-PowerEdge-R730     <<<<<< compute node1 ip and hostname
+    10.155.136.39 server9-PowerEdge-R730     <<<<<<< compute node2 ip and hostname
+
+Exit from container, then, 
+
+    root@xos:~/xos/xos/configurations/cord-pod$ make vtn
+Go to http://xos_ip/admin/onos/onosapp/, select VTN_ONOS_app (status should be green), then the Attributes tab, and look for the rest_onos/v1/network/configuration/ attribute. You can change it or replace with your customized cfg file.
+
+In the ONOS terminal:
+
+    $ cordvtn-nodes 
+    onos> cordvtn-nodes
+    hostname=server8-PowerEdge-R730, hostMgmtIp=10.155.136.38/24, dpIp=11.0.1.10/24, br-int=of:0000000000000001, dpIntf=eth1, init=COMPLETE
+    hostname=server9-PowerEdge-R730, hostMgmtIp=10.155.136.39/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth1, init=COMPLETE
+    Total 2 nodes
+Make sure the init is COMPLETE, if not, try to push the network-cfg.json file in ONOS Settings section manually again.
