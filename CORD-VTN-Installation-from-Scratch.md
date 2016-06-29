@@ -206,14 +206,15 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
                             "hostManagementIp" : "10.155.136.38/24", << Compute node1 IP
                             "dataPlaneIp" : "11.0.1.10/24",        << IP of dataPlaneInterface
                             "dataPlaneIntf" : "eth1",                << Interface that is connected with the fabric network (dataPlaneInterface)
-                            "bridgeId" : "of:0000000000000001"       << Just leave it alone
+                            "bridgeId" : "of:0000000000000001"       << OVS bridge ID
                          },
                          {
                             "hostname" : "server9-PowerEdge-R730",   << Check the hostname of compute node2
                             "hostManagementIp" : "10.155.136.39/24", << Compute node2 IP
                             "dataPlaneIp" : "11.0.2.10/24",         << IP of dataPlaneInterface
                             "dataPlaneIntf" : "eth1",                <<  Interface that is connected with the fabric network (dataPlaneInterface)
-                            "bridgeId" : "of:0000000000000002"       << Just leave it alone                         }
+                            "bridgeId" : "of:0000000000000002"       << OVS bridge ID
+                         }
                     ]
                 }
             }
