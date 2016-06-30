@@ -163,6 +163,7 @@ Set controller ip for the ovs bridge:
 
     $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126   <<<<< ONOS IP
 If br-int is not up,
+
     $ sudo ip set link br-int up
 
 Make sure that ONOS user can SSH from ONOS instance to compute nodes with key.
@@ -243,7 +244,8 @@ The disk space is suggested to set larger than 32GB. I set the vm network interf
     $ apt-get install -y python-keystoneclient python-novaclient python-glanceclient python-neutronclient
     $ curl -L https://github.com/docker/machine/releases/download/v0.7.0/docker-machine-`uname -s`-`uname -m` > /usr/local/bin/docker-machine && chmod +x /usr/local/bin/docker-machine
 
-##3. Install XOS
+##3. XOS Setup
+### Install XOS
     $ git clone https://gerrit.opencord.org/xos
     $ cd xos/xos/configurations/cord-pod/
 Edit admin-openrc.sh as following:
@@ -264,6 +266,8 @@ Run make. Make sure you are under ~/xos/xos/configurations/cord-pod/
 
     root@xos:~/xos/xos/configurations/cord-pod$ make
 It takes serval minutes. After it's done, try to login xos GUI via browser (10.155.136.40 in my case with "padmin@vicci.org" and "letmein"). Check the user status, it should be green in the front. You can also see the compute nodes under sites>nodes.
+
+###VTN
 
 Generate vtn-external.yaml：
 
@@ -447,3 +451,24 @@ In the ONOS terminal:
     hostname=server9-PowerEdge-R730, hostMgmtIp=10.155.136.39/24, dpIp=11.0.2.10/24, br-int=of:0000000000000002, dpIntf=eth1, init=COMPLETE
     Total 2 nodes
 Make sure the init is COMPLETE, if not, try to push the network-cfg.json file in ONOS Settings section manually again.
+
+###ONOS_FABRIC
+This section assumes you have already known how to deploy the segment routing with hard switches, if not, please refer to [Hard Switches Installation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide). Besides, the controller IP of ONOS that controls fabric and runs SR, in my case, is 10.155.136.42.
+
+Generate fabric.yaml:
+
+    root@xos:~/xos/xos/configurations/cord-pod$ make fabric.yaml
+
+Edit the fabric.yaml file, change the rest_hostname to the ONOS controller IP, e.g., 10.155.136.42. Then,
+
+    root@xos:~/xos/xos/configurations/cord-pod$ make fabric
+
+Now, check the following things: 
+
+Firstly, check the OVS status in each compute node, the bridge (br-int by default) IP should be the dataPlaneIp in the ONOS Settings section. If not, manually set them again. Besides, the controller IP of both OVSs should be ONOS (that runs VTN), e.g., 10.155.131.126. If not, manually set them by $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126. In addition, the dataPlaneIntf (eth1) should be automatically attached to the bridge and the IP of eth1 should be removed at the same time.  
+
+Secondly, check the cordvtn-nodes again, if the status is not COMPLETE, push the configuration file again.
+
+Thirdly, run the ONOS (segmentrouting) and push the fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
+
+ 
