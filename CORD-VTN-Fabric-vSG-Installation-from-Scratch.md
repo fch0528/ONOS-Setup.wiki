@@ -473,4 +473,6 @@ Secondly, check the cordvtn-nodes again, if the status is not COMPLETE, push the
 
 Thirdly, run the ONOS (segmentrouting) and push the fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
 
- 
+ ### VSG
+    root@xos:~/xos/xos/configurations/cord-pod$ make cord
+After this, an instance should be created successfully. Enjoy!
