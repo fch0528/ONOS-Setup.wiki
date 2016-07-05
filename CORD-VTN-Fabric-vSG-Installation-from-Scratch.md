@@ -247,6 +247,8 @@ The disk space is suggested to set larger than 32GB. I set the vm network interf
 ##3. XOS Setup
 ### Install XOS
     $ git clone https://gerrit.opencord.org/xos
+    $ cd xos
+    $ git checkout e582c709f0ebbca1fd6e1017f167f70f727e9dd9      <<<<<<< This is the only version I test
     $ cd xos/xos/configurations/cord-pod/
 Edit admin-openrc.sh as following:
 
