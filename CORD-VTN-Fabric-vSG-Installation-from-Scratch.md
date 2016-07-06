@@ -30,7 +30,7 @@ Edit conf_onos.ini in networking-onos/etc/conf_onos.ini
     password = karaf
 
 ##4. Install Openstack with DevStack
-    $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/mitake
+    $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/mitaka
     $ cp devstack/samples/local.conf devstack/
 Edit the local.conf
 
