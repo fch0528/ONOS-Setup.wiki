@@ -267,6 +267,21 @@ If id_rsa and id_rsa.pub don't exist, create them by the following command. Don'
 Run make. Make sure you are under ~/xos/xos/configurations/cord-pod/
 
     root@xos:~/xos/xos/configurations/cord-pod$ make
+
+Don't worry if there are some errors. It's because it downloaded the lasted docker images, which we don't want. In this case, firstly delete the images that were alreadly downloaded except xosproject/xos-postgres. Then, let's download the following image:
+
+    $ docker pull xosproject/xos-synchronizer-openstack@sha256:314087492275871f417652217f06d69cd5713650429846f434d85e853d17f863
+    $ docker pull xosproject/xos@sha256:6a3a4c457b206d7c509f40e68052e6da1be0d02569aedb2a7a48eeeda2329139
+    $ docker pull xosproject/xos-synchronizer-onboarding@sha256:3f59367eded99d523b0258b883d5d5419c275cb97a82afd5bcc24cf86a3ab8c4
+
+Then, tag these images as latest so we can fool the xos installation not download the latest. 
+
+    $ docker tag 526691952aba xosproject/xos-synchronizer-openstack:latest   <<<<<container ID may be different
+    $ docker tag 942dccd182d7 xosproject/xos                           <<<<<container ID may be different
+    $ docker tag d23003c947cc xosproject/xos-synchronizer-onboarding  <<<<<container ID may be different
+Make again
+
+    $ make
 It takes serval minutes. After it's done, try to login xos GUI via browser (10.155.136.40 in my case with "padmin@vicci.org" and "letmein"). Check the user status, it should be green in the front. You can also see the compute nodes under sites>nodes.
 
 ###VTN
