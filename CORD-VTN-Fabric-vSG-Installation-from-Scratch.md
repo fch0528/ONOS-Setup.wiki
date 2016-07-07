@@ -159,6 +159,10 @@ Check version
     $ sudo ovs-vsctl show
     cedbbc0a-f9a4-4d30-a3ff-ef9afa813efb
         ovs_version: "2.4.0"
+If there is no br-int by default, create it manually:
+    
+    $ sudo ovs-vsctl add-br br-int
+
 Set controller ip for the ovs bridge:
 
     $ sudo ovs-vsctl set-controller br-int tcp: 10.155.131.126   <<<<< ONOS IP
@@ -268,7 +272,7 @@ Run make. Make sure you are under ~/xos/xos/configurations/cord-pod/
 
     root@xos:~/xos/xos/configurations/cord-pod$ make
 
-Don't worry if there are some errors. It's because it downloaded the lasted docker images, which we don't want. In this case, firstly delete the images that were alreadly downloaded except xosproject/xos-postgres. Then, let's download the following image:
+Don't worry if there are some errors. It's because it downloaded the latest docker images, which we don't want. In this case, firstly delete the images that were alreadly downloaded except xosproject/xos-postgres. Then, let's download the following image:
 
     $ docker pull xosproject/xos-synchronizer-openstack@sha256:314087492275871f417652217f06d69cd5713650429846f434d85e853d17f863
     $ docker pull xosproject/xos@sha256:6a3a4c457b206d7c509f40e68052e6da1be0d02569aedb2a7a48eeeda2329139
@@ -277,8 +281,8 @@ Don't worry if there are some errors. It's because it downloaded the lasted dock
 Then, tag these images as latest so we can fool the xos installation not download the latest. 
 
     $ docker tag 526691952aba xosproject/xos-synchronizer-openstack:latest   <<<<<container ID may be different
-    $ docker tag 942dccd182d7 xosproject/xos                           <<<<<container ID may be different
-    $ docker tag d23003c947cc xosproject/xos-synchronizer-onboarding  <<<<<container ID may be different
+    $ docker tag 942dccd182d7 xosproject/xos:latest                           <<<<<container ID may be different
+    $ docker tag d23003c947cc xosproject/xos-synchronizer-onboarding:latest  <<<<<container ID may be different
 Make again
 
     $ make
