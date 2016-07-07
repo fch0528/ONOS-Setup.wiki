@@ -474,7 +474,7 @@ In the ONOS terminal:
 Make sure the init is COMPLETE, if not, try to push the network-cfg.json file in ONOS Settings section manually again.
 
 ###ONOS_FABRIC
-This section assumes you have already known how to deploy the segment routing with hard switches, if not, please refer to [Hard Switches Installation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide). Besides, the controller IP of ONOS that controls fabric and runs SR, in my case, is 10.155.136.42.
+This section assumes you have already known how to deploy the segment routing with hard switches, if not, please refer to [Hard Switches Installation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide). Besides, the controller IP of ONOS that controls fabric and runs SR, in my case, is 10.155.136.42. Also, modify the location of each server of the fabric.
 
 Generate fabric.yaml:
 
@@ -498,6 +498,7 @@ Thirdly, check:
 Lastly, run the ONOS (segmentrouting) and push the fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
 
 ### VSG
+Modify the cord-vtn-vsg.yaml, comment the vOLT_ONOS_app section (Not ready yet). Besides, change addresses_vsg and  addresses_exampleservice-public section so that it contains the IP address block, gateway IP, and gateway MAC of the CORD fabric. 
 
     root@xos:~/xos/xos/configurations/cord-pod$ make cord
 After this, an instance should be created successfully. Enjoy!
