@@ -471,7 +471,12 @@ Firstly, check the OVS status in each compute node, the bridge (br-int by defaul
 
 Secondly, check the cordvtn-nodes again, if the status is not COMPLETE, push the configuration file again.
 
-Thirdly, run the ONOS (segmentrouting) and push the fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
+Thirdly, check:
+
+    $ sudo route add -net 11.0.1.0/24 gw 11.0.2.254 dev br-int    <<<<<<<<<In the server which br-int ip is 11.0.2.10
+    $ sudo route add -net 11.0.2.0/24 gw 11.0.1.254 dev br-int     <<<<<<<<In the server which br-int ip is 11.0.1.10
+
+Lastly, run the ONOS (segmentrouting) and push the fabric configuration file (not the same as above). In each compute node, you should be able to ping the other OVS with the current one. For example, ping -I br-int 11.0.1.10 or 11.0.2.10 should work.
 
 ### VSG
 
