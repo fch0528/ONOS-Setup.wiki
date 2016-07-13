@@ -22,12 +22,13 @@ Go to System Preference and choose Java, then install/update as you want.
 
 #4 Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
      $vim ~/.bash_profile
-At last,the file should look like the following:
+At the end of the file, add the following:
 
      export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home
      export PATH=$JAVA_HOME/bin:$PATH
      export PATH=$KARAF_ROOT/bin:$PATH
      export ONOS_ROOT=~/onos
+     source $ONOS_ROOT/tools/dev/bash_profile
 
 #5 Building ONOS
      $cd ~/onos
@@ -101,9 +102,6 @@ When complete, the output should look like the following:
     [INFO] ------------------------------------------------------------------------
 
 #6 Running ONOS locally
-### bash_profile
-    $ source $ONOS_ROOT/tools/dev/bash_profile
-I don't know why this command should always be executed every time when I want to turn on ONOS in a new terminal. Otherwise, the system does not recognize any commands related to onos. If someone can explain this, I will really appreciate it.
 ### Selecting ONOS apps to activate
     $ export ONOS_APPS=drivers,openflow,proxyarp,mobility,fwd
 This will configure ONOS with a set of applications that should be automatically activated on startup.
@@ -124,14 +122,6 @@ This will configure ONOS with a set of applications that should be automatically
     Hit '<ctrl-d>' or type 'system:shutdown' or 'logout' to shutdown ONOS.
     onos>
 Congratulations! You successfully run ONOS locally!!
-
-#7 Doubts
-Firstly, as mentioned above, I don't know why command ($ source $ONOS_ROOT/tools/dev/bash_profile) should always be executed every time when I want to turn on ONOS in a new terminal. 
-
-Secondly, I accidentally turn on ONOS with clusters, and I have no idea what that is right now. This caused many unexpected troubles when I try to build an application (next blog). What I might done is that I executed the command $export ONOS_IP=127.0.0.1 as the WiKi suggested, and someone told me it's not necessary if I run ONOS locally. Any way, if you want to make sure, in your onos terminal, execute the following commands to restart ONOS:
-
-    onos>cell local 
-    onos>ok clean
 
 #Reference:
    https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS
