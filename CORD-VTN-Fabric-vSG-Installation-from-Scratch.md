@@ -30,7 +30,7 @@ Edit conf_onos.ini in networking-onos/etc/conf_onos.ini
     password = karaf
 
 ##4. Install Openstack with DevStack
-    $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/mitaka
+    $ git clone https://git.openstack.org/openstack-dev/devstack -b stable/liberty
     $ cp devstack/samples/local.conf devstack/
 Edit the local.conf
 
@@ -73,11 +73,11 @@ Edit the local.conf
     disable_service c-vol
  
     # Branches
-    GLANCE_BRANCH=stable/mitaka
-    HORIZON_BRANCH=stable/mitaka
-    KEYSTONE_BRANCH=stable/mitaka
-    NEUTRON_BRANCH=stable/mitaka
-    NOVA_BRANCH=stable/mitaka
+    GLANCE_BRANCH=stable/liberty
+    HORIZON_BRANCH=stable/liberty
+    KEYSTONE_BRANCH=stable/liberty
+    NEUTRON_BRANCH=stable/liberty
+    NOVA_BRANCH=stable/liberty
 Install OpenStack
 
     $ cd devstack
@@ -126,9 +126,9 @@ This is the same as installation on controller node, but with different local.co
     ENABLED_SERVICES=n-cpu,neutron
  
     # Branches
-    NOVA_BRANCH=stable/mitaka
-    KEYSTONE_BRANCH=stable/mitaka
-    NEUTRON_BRANCH=stable/mitaka
+    NOVA_BRANCH=stable/liberty
+    KEYSTONE_BRANCH=stable/liberty
+    NEUTRON_BRANCH=stable/liberty
 
 ##3. Install and Configure OVS
 The official document suggests to install 2.3.0 or later. However, it seems that 2.3.* only support lower Linux kernel, so I installed 2.4.0.
@@ -272,7 +272,7 @@ Run make. Make sure you are under ~/xos/xos/configurations/cord-pod/
 
     root@xos:~/xos/xos/configurations/cord-pod$ make
 
-Don't worry if there are some errors. It's because it downloaded the latest docker images, which we don't want. In this case, firstly delete the images that were alreadly downloaded except xosproject/xos-postgres. Then, let's download the following image:
+Don't worry if there are some errors. It's because it downloaded the latest docker images, which we don't want. In this case, firstly delete the images ($ docker rmi ***) that were alreadly downloaded except xosproject/xos-postgres. Then, let's download the following image:
 
     $ docker pull xosproject/xos-synchronizer-openstack@sha256:314087492275871f417652217f06d69cd5713650429846f434d85e853d17f863
     $ docker pull xosproject/xos@sha256:6a3a4c457b206d7c509f40e68052e6da1be0d02569aedb2a7a48eeeda2329139
