@@ -1,5 +1,7 @@
 I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with real fabric, still struggling. May update anytime.
 
+![Structure](https://github.com/fch0528/ONOS-Setup/blob/master/Images/VTN.jpg)
+
 #Controller Node
 ##1. Install Ubuntu-14.04.4-server & Configure IP address
 This is beyond the scope of this file, please refer other materials to install properly.
