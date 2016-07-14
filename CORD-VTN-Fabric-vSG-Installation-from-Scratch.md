@@ -184,14 +184,14 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
         "apps" : {
             "org.opencord.vtn" : {
                 "cordvtn" : {
-                    "privateGatewayMac" : "00:00:00:00:00:01",    <<Don't what it is, leave alone.
+                    "privateGatewayMac" : "00:00:00:00:00:01",    <<This is for VM to access to the Internet, can be any value.
                     "publicGateways" : [
                         {
-                            "gatewayIp" : "10.141.192.158",       <<Don't what it is, leave alone.
-                            "gatewayMac" : "a4:23:05:34:56:78"    <<Don't what it is, leave alone.
+                            "gatewayIp" : "10.141.192.158",       <<Don't what it is, leave it alone.
+                            "gatewayMac" : "a4:23:05:34:56:78"    <<Don't what it is, leave it alone.
                         }
                     ],
-                    "localManagementIp" : "172.27.0.1/24",        <<Don't what it is, leave alone.
+                    "localManagementIp" : "172.27.0.1/24",        <<This is the VMs control network.
                     "ovsdbPort" : "6640",
                     "ssh" : {
                         "sshPort" : "22",
@@ -233,7 +233,11 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
 In your cell, activate the following apps.
 
     ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider,cordvtn
-Then manually install and activate org.opencord.config and org.opencord.vtn
+Then manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/)and build them to generate oar files, then:
+
+    $ onos-app 127.0.0.1 install config/target/cord-config-1.1-SNAPSHOT.oar
+    $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
+    $ onos-app 127.0.0.1 activate org.opencord.vtn
 
 #XOS Setting
 I installed XOS in a VirtualBox in the same server with Controller Node.
