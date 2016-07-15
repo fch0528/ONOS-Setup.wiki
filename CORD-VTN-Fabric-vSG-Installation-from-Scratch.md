@@ -239,6 +239,14 @@ Then manually install and activate org.opencord.config and org.opencord.vtn. Fir
     $ onos-app 127.0.0.1 install vtn/target/vtn-1.1-SNAPSHOT.oar
     $ onos-app 127.0.0.1 activate org.opencord.vtn
 
+You can also create dependency service between two subnets so that the hosts in different subnet are able to ping each other.
+ 
+    $ curl -X POST -u karaf:karaf http://127.0.0.1:8181/onos/cordvtn/service-dependency/network-A-ID/network-B-ID/b
+
+network-A-ID and network-B-ID can be found in OpenStack by running:
+
+    $ nova net-list
+
 #XOS Setting
 I installed XOS in a VirtualBox in the same server with Controller Node.
 ##1. Install Ubuntu-14.04.4-server & Configure IP address
