@@ -490,7 +490,7 @@ In the ONOS terminal:
 Make sure the init is COMPLETE, if not, try to push the network-cfg.json file in ONOS Settings section manually again.
 
 ###ONOS_FABRIC
-This section assumes you have already known how to deploy the segment routing with hard switches, if not, please refer to [Hard Switches Installation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide). Besides, the controller IP of ONOS that controls fabric and runs SR, in my case, is 10.155.136.42. Also, modify the location of each server of the fabric.
+This section assumes you have already known how to deploy the segment routing with hard switches, if not, please refer to [Deployment of segment routing](https://github.com/fch0528/ONOS-Setup/wiki/Deployment-of-Segment-Routing-with-hard-switches). Besides, the controller IP of ONOS that controls fabric and runs SR, in my case, is 10.155.136.42. Also, modify the location of each server of the fabric.
 
 Generate fabric.yaml:
 
