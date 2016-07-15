@@ -15,8 +15,11 @@ Besides, add a route manually in eth1 settings. For example, in the above case, 
 Similar settings in the other server.
 
 #Set up the switches
-In one terminal: #./ofdpa.sh
-Open another terminal: #./indigo.sh
+In one terminal: 
+
+    $ ./ofdpa.sh
+Open another terminal: 
+    $ ./indigo.sh ONOS_IP
 
 The files mentioned above include all the instructions on the WiKi, see details on [HardSwitchInstallation](https://wiki.onosproject.org/display/ONOS/Hardware+Switch+Installation+Guide)
  
@@ -108,4 +111,11 @@ The cell contains the apps that need to be activated:
     #export OCN="192.168.56.103"
 
     export ONOS_APPS="drivers,openflow-base,netcfghostprovider,netcfglinksprovider,segmentrouting"
+
+Then, run ONOS:
+  
+    $ ok clean
+
+Push the configure file again if necessary
     
+    $ onos-netcfg 127.0.0.1 netcfg-cfg.json
