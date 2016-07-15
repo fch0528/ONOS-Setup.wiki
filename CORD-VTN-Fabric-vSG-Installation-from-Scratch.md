@@ -4,7 +4,7 @@ I am deploying multinodes CORD-POD (1 head node and 2 compute nodes) with real f
 
 #Controller Node
 ##1. Install Ubuntu-14.04.4-server & Configure IP address
-This is beyond the scope of this file, please refer other materials to install properly.
+This is beyond the scope of this file, please refer to other materials to install properly.
 The IP address (to be clear, this is control plane ip) in my case is:
 
     ip: 10.155.136.40
@@ -87,7 +87,7 @@ Install OpenStack
 
 # Compute Node
 ##1. Install Ubuntu-14.04.4-server & Configure IP addresses
-This is beyond the scope of this file, please refer other materials to install properly.
+This is beyond the scope of this file, please refer to other materials to install properly.
 The IP addresses in my case are:
 
     ip: 10.155.136.39
@@ -230,7 +230,7 @@ Edit network-cfg.json under Applications/network/, if it does not exist, create 
         }
     }
 
-In your cell, activate the following apps.
+In your cell file, activate the following apps.
 
     ONOS_APPS=drivers,drivers.ovsdb,openflow-base,lldpprovider,cordvtn
 Then manually install and activate org.opencord.config and org.opencord.vtn. Firstly, you need to git these two projects from [OPENCORD](https://gerrit.opencord.org/#/admin/projects/)and build them to generate oar files, then:
