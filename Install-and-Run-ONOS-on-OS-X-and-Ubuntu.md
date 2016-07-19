@@ -179,5 +179,10 @@ OC1-3 are three servers that all installed ONOS as a cluster, if you only have o
     onos>
 Congratulations! You successfully run ONOS locally!!
 
+Now you can use the following command within ONOS to show all the apps that are currently running actively
+
+    onos> apps -a -s
+
+
 #Reference:
    https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS
