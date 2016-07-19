@@ -26,11 +26,11 @@ The first command is to install brew, then use brew install wget
 #3.a. Install Java 8 JDK (For Mac OS X Only)
 Go to System Preference and choose Java, then install/update as you want.
 
-#3.b. Install Java 8 JDK: (For Ubuntu Only)
-~$ sudo apt-get install software-properties-common -y
-~$ sudo add-apt-repository ppa:webupd8team/java -y
-~$ sudo apt-get update
-~$ sudo apt-get install oracle-java8-installer oracle-java8-set-default -y
+#3.b. Install Java 8 JDK (For Ubuntu Only)
+    ~$ sudo apt-get install software-properties-common -y
+    ~$ sudo add-apt-repository ppa:webupd8team/java -y
+    ~$ sudo apt-get update
+    ~$ sudo apt-get install oracle-java8-installer oracle-java8-set-default -y
 
 #4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
      $vim ~/.bash_profile
