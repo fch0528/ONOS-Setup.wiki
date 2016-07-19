@@ -39,7 +39,7 @@ The second step above may prompt for the installation of python-software-propert
 For Ubuntu, you may need to install vim first, by using the following command:
 
      ~$ sudo apt-get install vim     
-Then run:
+Once vim is installed, then:
 
      $vim ~/.bash_profile
 
