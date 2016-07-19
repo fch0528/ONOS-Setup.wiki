@@ -23,10 +23,11 @@ Also, if you did not use wget on your Mac before, then you need to do the follow
      $brew install wget --with-libressl
 The first command is to install brew, then use brew install wget
 
-#3.a. Install Java 8 JDK (For Mac OS X Only)
+#3. Install Java 8 JDK 
+#### For Mac OS X 
 Go to System Preference and choose Java, then install/update as you want.
 
-#3.b. Install Java 8 JDK (For Ubuntu Only)
+#### For Ubuntu
     ~$ sudo apt-get install software-properties-common -y
     ~$ sudo add-apt-repository ppa:webupd8team/java -y
     ~$ sudo apt-get update
@@ -35,7 +36,9 @@ It will ask you to acknowledge the license; do so when prompted.
 The second step above may prompt for the installation of python-software-properties. If prompted, do so.
 
 
-#4.a. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) - Mac OS X
+#4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) 
+#### for Mac OS X
+
      $vim ~/.bash_profile
 
 At the end of the file, add the following: (update the jdk version number)
@@ -48,7 +51,7 @@ At the end of the file, add the following: (update the jdk version number)
 
 close the current terminal and open a new one for the changes to be effective.
 
-#4.b. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) - Ubuntu
+#### for Ubuntu
 For Ubuntu, you may need to install vim first, by using the following command:
 
      ~$ sudo apt-get install vim     
@@ -142,7 +145,7 @@ When complete, the output should look like the following:
 ### Selecting ONOS apps to activate
     $ export ONOS_APPS=drivers,openflow,proxyarp,mobility,fwd
 This will configure ONOS with a set of applications that should be automatically activated on startup.
-### (Optional) 
+### (Optional) Use a file to save all the commands for apps activation
 If we will run ONOS controller in a cluster in the future, then we may want to create a "test" file under the folder of
 
     onos/tools/test/cells
