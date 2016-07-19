@@ -31,6 +31,9 @@ Go to System Preference and choose Java, then install/update as you want.
     ~$ sudo add-apt-repository ppa:webupd8team/java -y
     ~$ sudo apt-get update
     ~$ sudo apt-get install oracle-java8-installer oracle-java8-set-default -y
+It will ask you to acknowledge the license; do so when prompted.
+The second step above may prompt for the installation of python-software-properties. If prompted, do so.
+
 
 #4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
      $vim ~/.bash_profile
