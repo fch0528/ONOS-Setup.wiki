@@ -37,6 +37,10 @@ The second step above may prompt for the installation of python-software-propert
 
 #4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
      $vim ~/.bash_profile
+For Ubuntu, you may need to install vim first, by using the following command:
+
+     $~ sudo apt-get install vim    
+
 At the end of the file, add the following:
 
      export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home  #update jdk version number
