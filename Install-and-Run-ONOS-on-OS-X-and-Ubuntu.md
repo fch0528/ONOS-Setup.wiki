@@ -159,7 +159,7 @@ which the file include the following command:
 
     export ONOS_APPS = "drivers,openflow,fwd,proxyarp,mobility"
 
-OC1-3 are three servers that all installed ONOS as a cluster, if you only have one server with ONOS, then delete OC2 and OC3, also change the ONOS_NIC address as the mask of OC1's IP address. Then run the the following command to run all the above command in the file of "test"
+OC1-3 are three servers that all installed ONOS as a cluster, if you only have one server with ONOS, then delete OC2 and OC3, also change the ONOS_NIC address as the mask of OC1's IP address. Then run the following to run all the above commands in the file of "test"
 
     ~/onos/tools/test/cells$ cell test 
 
@@ -192,8 +192,9 @@ From any web browser, type XXX.XXX.XXX.XXX:8181/onos/ui will lead you in the the
 
 Once the webpage is opened, you use following credentials to log in
 
-username: karaf
-password: karaf
+    username: karaf
+
+    password: karaf
 
 #Reference:
    https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS
