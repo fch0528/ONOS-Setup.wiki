@@ -35,14 +35,8 @@ It will ask you to acknowledge the license; do so when prompted.
 The second step above may prompt for the installation of python-software-properties. If prompted, do so.
 
 
-#4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
-For Ubuntu, you may need to install vim first, by using the following command:
-
-     ~$ sudo apt-get install vim     
-Once vim is installed, then:
-
+#4.a. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) - Mac OS X
      $vim ~/.bash_profile
-
 
 At the end of the file, add the following: (update the jdk version number)
 
@@ -51,6 +45,21 @@ At the end of the file, add the following: (update the jdk version number)
      export PATH=$KARAF_ROOT/bin:$PATH
      export ONOS_ROOT=~/onos
      source $ONOS_ROOT/tools/dev/bash_profile
+
+#4.b. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) - Ubuntu
+For Ubuntu, you may need to install vim first, by using the following command:
+
+     ~$ sudo apt-get install vim     
+Once vim is installed, then: 
+
+     $vim ~/.bashrc
+
+At the end of the file, add the following: (update the jdk version number)
+
+     export JAVA_HOME=/usr/lib/jvm/java-8-oracle  
+     export ONOS_ROOT=~/onos
+     source $ONOS_ROOT/tools/dev/bash_profile
+     export PATH=$KARAF_ROOT/bin:$PATH
 
 #5. Building ONOS
      $cd ~/onos
