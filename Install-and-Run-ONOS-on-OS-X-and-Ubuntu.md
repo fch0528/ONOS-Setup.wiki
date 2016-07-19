@@ -1,6 +1,7 @@
 #0 Update Kernel
    for installation on Ubuntu, update the kernel first. 
    for OS X, skip this step
+
     ~$ sudo apt-get update
 
 #1 Getting ONOS source code
@@ -9,11 +10,11 @@ This clones the ONOS repository to your home directory named onos.
 
 #2 Install Karaf and Maven 
     ~$ cd; mkdir Downloads Applications
-    ~$ cd Download
-    ~$ wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
-    ~$ wget http://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-    ~$ tar -zxvf apache-karaf-3.0.5.tar.gz -C ../Applications/
-    ~$ tar -zxvf apache-maven-3.3.9-bin.tar.gz -C ../Applications/
+    ~$ cd Downloads
+    $ wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
+    $ wget http://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+    $ tar -zxvf apache-karaf-3.0.5.tar.gz -C ../Applications/
+    $ tar -zxvf apache-maven-3.3.9-bin.tar.gz -C ../Applications/
 By default, macbook air/pro should have folders of Download and Applications already. In this case, the first line of command is not necessary.
 
 Also, if you did not use wget on your Mac before, then you need to do the following:
