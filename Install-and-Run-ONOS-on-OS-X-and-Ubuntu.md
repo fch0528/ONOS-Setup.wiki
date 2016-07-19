@@ -1,3 +1,7 @@
+#0 Update Kernel
+   # for installation on Ubuntu, update the kernel first. for OS X, skip this step
+    ~$ sudo apt-get update
+
 #1 Getting ONOS source code
     ~$ git clone http://gerrit.onosproject.org/onos
 This clones the ONOS repository to your home directory named onos.
@@ -17,14 +21,14 @@ Also, if you did not use wget on your Mac before, then you need to do the follow
      $brew install wget --with-libressl
 The first command is to install brew, then use brew install wget
 
-#3 Install Java 8:
+#3 Install Java 8 JDK:
 Go to System Preference and choose Java, then install/update as you want.
 
 #4 Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
      $vim ~/.bash_profile
 At the end of the file, add the following:
 
-     export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home
+     export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home  #update jdk version number
      export PATH=$JAVA_HOME/bin:$PATH
      export PATH=$KARAF_ROOT/bin:$PATH
      export ONOS_ROOT=~/onos
