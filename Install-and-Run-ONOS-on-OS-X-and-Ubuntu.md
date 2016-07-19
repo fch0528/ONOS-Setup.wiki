@@ -23,10 +23,10 @@ Also, if you did not use wget on your Mac before, then you need to do the follow
      $brew install wget --with-libressl
 The first command is to install brew, then use brew install wget
 
-#3.a. For Mac OS X: Install Java 8 JDK:
+#3.a. Install Java 8 JDK (For Mac OS X Only)
 Go to System Preference and choose Java, then install/update as you want.
 
-#3.b. For Ubuntu: Install Java 8 JDK:
+#3.b. Install Java 8 JDK: (For Ubuntu Only)
 ~$ sudo apt-get install software-properties-common -y
 ~$ sudo add-apt-repository ppa:webupd8team/java -y
 ~$ sudo apt-get update
