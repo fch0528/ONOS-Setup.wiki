@@ -36,10 +36,13 @@ The second step above may prompt for the installation of python-software-propert
 
 
 #4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
-     $vim ~/.bash_profile
 For Ubuntu, you may need to install vim first, by using the following command:
 
-     ~$ sudo apt-get install vim    
+     ~$ sudo apt-get install vim     
+Then run:
+
+     $vim ~/.bash_profile
+
 
 At the end of the file, add the following:
 
