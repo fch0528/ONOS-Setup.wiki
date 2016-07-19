@@ -142,6 +142,25 @@ When complete, the output should look like the following:
 ### Selecting ONOS apps to activate
     $ export ONOS_APPS=drivers,openflow,proxyarp,mobility,fwd
 This will configure ONOS with a set of applications that should be automatically activated on startup.
+### (Optional) 
+If we will run ONOS controller in a cluster in the future, then we may want to create a "test" file under the folder of
+
+    onos/tools/test/cells
+
+which the file include the following command:
+
+    export ONOS_NIC = 192.168.52.*
+    export OC1 = "192.168.56.101"
+    export OC2 = "192.168.56.102"
+    export OC3 = "192.168.56.103"
+
+    export ONOS_APPS = "drivers,openflow,fwd,proxyarp,mobility"
+
+OC1-3 are three servers that all installed ONOS as a cluster, if you only have one server with ONOS, then delete OC2 and OC3, also change the ONOS_NIC address as the mask of OC1's IP address. Then run the the following command to run all the above command in the file of "test"
+
+    ~/onos/tools/test/cells$ cell test 
+
+
 ### Running ONOS
     $ ok clean
     Creating local cluster configs for IP 10.1.9.247...
