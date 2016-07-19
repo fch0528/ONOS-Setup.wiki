@@ -187,5 +187,11 @@ Now you can use the following command within ONOS to show all the apps that are 
     onos> apps -a -s
 
 
+#7. Log into ONOS GUI
+From any web browser, type XXX.XXX.XXX.XXX:8181/onos/ui will lead you in the the ONOS GUI login page. XXX.XXX.XXX.XXX is the IP address of the machine where the ONOS controller is installed. If it is installed locally, you can use the local loopback address of 127.0.0.1
+
+Once the webpage is opened, you use Karaf as both the username and password to log in
+
+
 #Reference:
    https://wiki.onosproject.org/display/ONOS/Installing+and+Running+ONOS
