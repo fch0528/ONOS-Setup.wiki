@@ -46,6 +46,8 @@ At the end of the file, add the following: (update the jdk version number)
      export ONOS_ROOT=~/onos
      source $ONOS_ROOT/tools/dev/bash_profile
 
+close the current terminal and open a new one for the changes to be effective.
+
 #4.b. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH) - Ubuntu
 For Ubuntu, you may need to install vim first, by using the following command:
 
@@ -60,6 +62,8 @@ At the end of the file, add the following: (update the jdk version number)
      export ONOS_ROOT=~/onos
      source $ONOS_ROOT/tools/dev/bash_profile
      export PATH=$KARAF_ROOT/bin:$PATH
+
+close the current terminal and open a new one for the changes to be effective.
 
 #5. Building ONOS
      $cd ~/onos
