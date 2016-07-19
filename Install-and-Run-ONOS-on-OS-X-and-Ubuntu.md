@@ -44,9 +44,9 @@ Once vim is installed, then:
      $vim ~/.bash_profile
 
 
-At the end of the file, add the following:
+At the end of the file, add the following: (update the jdk version number)
 
-     export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home  #update jdk version number
+     export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_65.jdk/Contents/Home  
      export PATH=$JAVA_HOME/bin:$PATH
      export PATH=$KARAF_ROOT/bin:$PATH
      export ONOS_ROOT=~/onos
