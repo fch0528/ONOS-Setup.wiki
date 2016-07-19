@@ -1,14 +1,14 @@
-#0 Update Kernel
+#0. Update Kernel
    for installation on Ubuntu, update the kernel first. 
    for OS X, skip this step
 
     ~$ sudo apt-get update
 
-#1 Getting ONOS source code
+#1. Getting ONOS source code
     ~$ git clone http://gerrit.onosproject.org/onos
 This clones the ONOS repository to your home directory named onos.
 
-#2 Install Karaf and Maven 
+#2. Install Karaf and Maven 
     ~$ cd; mkdir Downloads Applications
     ~$ cd Downloads
     $ wget http://archive.apache.org/dist/karaf/3.0.5/apache-karaf-3.0.5.tar.gz
@@ -23,10 +23,10 @@ Also, if you did not use wget on your Mac before, then you need to do the follow
      $brew install wget --with-libressl
 The first command is to install brew, then use brew install wget
 
-#3 Install Java 8 JDK:
+#3. Install Java 8 JDK:
 Go to System Preference and choose Java, then install/update as you want.
 
-#4 Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
+#4. Setting environmental variable （JAVA_HOME && ONOS_ROOT && PATH)
      $vim ~/.bash_profile
 At the end of the file, add the following:
 
@@ -36,7 +36,7 @@ At the end of the file, add the following:
      export ONOS_ROOT=~/onos
      source $ONOS_ROOT/tools/dev/bash_profile
 
-#5 Building ONOS
+#5. Building ONOS
      $cd ~/onos
      # pick one of the two methods below to build ONOS
      $mcis               # faster but without test
@@ -109,7 +109,7 @@ When complete, the output should look like the following:
     [INFO] Final Memory: 120M/1453M
     [INFO] ------------------------------------------------------------------------
 
-#6 Running ONOS locally
+#6. Running ONOS locally
 ### Selecting ONOS apps to activate
     $ export ONOS_APPS=drivers,openflow,proxyarp,mobility,fwd
 This will configure ONOS with a set of applications that should be automatically activated on startup.
