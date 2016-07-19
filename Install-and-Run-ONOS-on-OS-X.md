@@ -32,7 +32,9 @@ At the end of the file, add the following:
 
 #5 Building ONOS
      $cd ~/onos
-     $mvn clean install
+     # pick one of the two methods below to build ONOS
+     $mcis               # faster but without test
+     $mvn clean install  # slower but with test built-in
 When complete, the output should look like the following:
 
     [INFO] --- maven-bundle-plugin:2.5.3:install (default-install) @ onos-branding ---
