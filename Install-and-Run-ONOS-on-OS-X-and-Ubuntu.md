@@ -1,5 +1,6 @@
 #0 Update Kernel
-   # for installation on Ubuntu, update the kernel first. for OS X, skip this step
+   for installation on Ubuntu, update the kernel first. 
+   for OS X, skip this step
     ~$ sudo apt-get update
 
 #1 Getting ONOS source code
